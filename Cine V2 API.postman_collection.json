@@ -1,0 +1,170 @@
+{
+  "info": {
+    "name": "Cine V2 API - Colección Mejorada",
+    "description": "Colección completa y mejorada para el proyecto Cine V2. Incluye gestión de Auth (JWT), Películas, Actores, Directores, Salas, Funciones y Ventas.\n\n### Características:\n1. **Rutas Corregidas**: Se ajustaron las rutas /auth y /api/v1.\n2. **Variables**: Uso centralizado de base_url.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "0. Autenticación (JWT)",
+      "item": [
+        {
+          "name": "Registro de Usuario",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre\": \"Pepe\",\n    \"email\": \"pepe@gmail.com\",\n    \"password\": \"123\",\n    \"roles\": [\"ADMIN\"]\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login (Obtener Token)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"pepe@gmail.com\",\n    \"password\": \"123\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "1. Películas",
+      "item": [
+        { "name": "Listar Películas", "request": { "method": "GET", "url": { "raw": "{{base_url}}/api/v1/peliculas", "host": ["{{base_url}}"], "path": ["api", "v1", "peliculas"] } } },
+        { "name": "Buscar Película por ID", "request": { "method": "GET", "url": { "raw": "{{base_url}}/api/v1/peliculas/1", "host": ["{{base_url}}"], "path": ["api", "v1", "peliculas", "1"] } } },
+        {
+          "name": "Crear Película",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"titulo\": \"Pulp Fiction\",\n    \"duracion\": 154,\n    \"edadMinima\": 18,\n    \"directorId\": 1,\n    \"actorIds\": [1, 2]\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{base_url}}/api/v1/peliculas", "host": ["{{base_url}}"], "path": ["api", "v1", "peliculas"] }
+          }
+        },
+        { "name": "Actualizar Película", "request": { "method": "PUT", "body": { "mode": "raw", "raw": "{\n    \"titulo\": \"Pulp Fiction (Edición Especial)\",\n    \"duracion\": 160,\n    \"edadMinima\": 18,\n    \"directorId\": 1,\n    \"actorIds\": [1]\n}" }, "url": { "raw": "{{base_url}}/api/v1/peliculas/1", "host": ["{{base_url}}"], "path": ["api", "v1", "peliculas", "1"] } } },
+        { "name": "Borrar Película", "request": { "method": "DELETE", "url": { "raw": "{{base_url}}/api/v1/peliculas/1", "host": ["{{base_url}}"], "path": ["api", "v1", "peliculas", "1"] } } }
+      ]
+    },
+    {
+      "name": "2. Gestión Base",
+      "item": [
+        {
+          "name": "Directores",
+          "item": [
+            { "name": "Listar Directores", "request": { "method": "GET", "url": { "raw": "{{base_url}}/api/v1/directores", "host": ["{{base_url}}"], "path": ["api", "v1", "directores"] } } },
+            { "name": "Crear Director", "request": { "method": "POST", "body": { "mode": "raw", "raw": "{\"nombre\": \"Quentin Tarantino\"}" }, "url": { "raw": "{{base_url}}/api/v1/directores", "host": ["{{base_url}}"], "path": ["api", "v1", "directores"] } } }
+          ]
+        },
+        {
+          "name": "Actores",
+          "item": [
+            { "name": "Listar Actores", "request": { "method": "GET", "url": { "raw": "{{base_url}}/api/v1/actores", "host": ["{{base_url}}"], "path": ["api", "v1", "actores"] } } },
+            { "name": "Crear Actor", "request": { "method": "POST", "body": { "mode": "raw", "raw": "{\"nombre\": \"Brad Pitt\"}" }, "url": { "raw": "{{base_url}}/api/v1/actores", "host": ["{{base_url}}"], "path": ["api", "v1", "actores"] } } }
+          ]
+        },
+        {
+          "name": "Salas",
+          "item": [
+            { "name": "Listar Salas", "request": { "method": "GET", "url": { "raw": "{{base_url}}/api/v1/salas", "host": ["{{base_url}}"], "path": ["api", "v1", "salas"] } } },
+            { "name": "Crear Sala", "request": { "method": "POST", "body": { "mode": "raw", "raw": "{\"nombre\": \"Sala IMAX\", \"capacidad\": 200}" }, "url": { "raw": "{{base_url}}/api/v1/salas", "host": ["{{base_url}}"], "path": ["api", "v1", "salas"] } } }
+          ]
+        },
+        {
+          "name": "Roles",
+          "item": [
+            { "name": "Listar Roles", "request": { "method": "GET", "url": { "raw": "{{base_url}}/api/v1/roles", "host": ["{{base_url}}"], "path": ["api", "v1", "roles"] } } },
+            { "name": "Crear Rol", "request": { "method": "POST", "body": { "mode": "raw", "raw": "{\"nombre\": \"ROLE_ADMIN\"}" }, "url": { "raw": "{{base_url}}/api/v1/roles", "host": ["{{base_url}}"], "path": ["api", "v1", "roles"] } } }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "3. Usuarios",
+      "item": [
+        { "name": "Listar Usuarios", "request": { "method": "GET", "url": { "raw": "{{base_url}}/api/v1/usuarios", "host": ["{{base_url}}"], "path": ["api", "v1", "usuarios"] } } },
+        { "name": "Crear Usuario (Admin)", "request": { "method": "POST", "body": { "mode": "raw", "raw": "{\"email\": \"admin@cine.com\", \"password\": \"1234\", \"enabled\": true, \"roles\": [\"ROLE_ADMIN\"]}" }, "url": { "raw": "{{base_url}}/api/v1/usuarios", "host": ["{{base_url}}"], "path": ["api", "v1", "usuarios"] } } }
+      ]
+    },
+    {
+      "name": "4. Funciones y Ventas",
+      "item": [
+        { "name": "Listar Funciones", "request": { "method": "GET", "url": { "raw": "{{base_url}}/api/v1/funciones", "host": ["{{base_url}}"], "path": ["api", "v1", "funciones"] } } },
+        {
+          "name": "Crear Función",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"fechaHora\": \"2026-05-15T20:00:00\",\n    \"precio\": 9.50,\n    \"peliculaId\": 1,\n    \"salaId\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{base_url}}/api/v1/funciones", "host": ["{{base_url}}"], "path": ["api", "v1", "funciones"] }
+          }
+        },
+        { "name": "Listar Ventas", "request": { "method": "GET", "url": { "raw": "{{base_url}}/api/v1/ventas", "host": ["{{base_url}}"], "path": ["api", "v1", "ventas"] } } },
+        {
+          "name": "Realizar Venta Completa",
+          "request": {
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"fecha\": \"2026-05-01T12:00:00\",\n    \"importeTotal\": 19.00,\n    \"metodoPago\": \"TARJETA\",\n    \"usuarioId\": 1,\n    \"entradas\": [\n        {\"codigo\": \"T-001\", \"fila\": 1, \"asiento\": 1, \"funcionId\": 1},\n        {\"codigo\": \"T-002\", \"fila\": 1, \"asiento\": 2, \"funcionId\": 1}\n    ]\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": { "raw": "{{base_url}}/api/v1/ventas", "host": ["{{base_url}}"], "path": ["api", "v1", "ventas"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Pruebas",
+      "item": [
+        {
+          "name": "Hola Jefe (Admin Test)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/api/v1/pruebas/admin",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "pruebas",
+                "admin"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8080", "type": "string" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [ { "key": "token", "value": "", "type": "string" } ]
+  }
+}
